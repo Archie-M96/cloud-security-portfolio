@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'Archie Magoro — Cloud Computing & Cybersecurity Portfolio | AWS, Terraform, DevSecOps & POPIA Technical Hardening',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    </script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-[#0B0F19] dark:text-slate-100 font-['Inter',sans-serif] antialiased selection:bg-emerald-500/30 selection:text-emerald-300 transition-colors duration-200">
+    <header class="sticky top-0 z-50 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-[#0B0F19]/85 backdrop-blur-md">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <a href="/" class="flex items-center gap-2.5 font-['JetBrains_Mono',monospace] text-sm font-semibold tracking-tight">
+          <span class="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>archie.magoro<span class="text-emerald-500">://sec</span></span>
+        </a>
+        <nav class="flex items-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="/#engagements" class="hover:text-emerald-500 transition-colors">Engagements</a>
+          <a href="/#projects" class="hover:text-emerald-500 transition-colors">Flagship Labs</a>
+          <a href="/#credentials" class="hover:text-emerald-500 transition-colors">Credentials</a>
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle color theme"
+            class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 text-xs font-['JetBrains_Mono',monospace]"
+          >
+            <span class="dark:hidden">DARK</span>
+            <span class="hidden dark:inline">LIGHT</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
+      <slot />
+    </main>
+
+    <footer class="border-t border-slate-200 dark:border-slate-800/80 mt-20 py-8 text-xs text-slate-500 dark:text-slate-400">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="font-['JetBrains_Mono',monospace]">
+          &copy; {new Date().getFullYear()} Archie Magoro &middot; Pretoria, Gauteng, ZA
+        </p>
+        <p class="text-center sm:text-right">
+          All industry &amp; SME case studies anonymized under NDA &amp; POPIA Condition 7 safeguards.
+        </p>
+      </div>
+    </footer>
+
+    <script is:inline>
+      document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        const html = document.documentElement;
+        const isDark = html.classList.toggle('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      });
+    </script>
+  </body>
+</html>

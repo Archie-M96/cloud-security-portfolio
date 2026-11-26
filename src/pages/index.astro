@@ -1,0 +1,217 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const allEngagements = await getCollection('engagements');
+const engagements = allEngagements
+  .filter((item) => !item.id.startsWith('_'))
+  .sort((a, b) => a.data.order - b.data.order);
+
+const flagshipProjects = [
+  {
+    title: 'Enterprise-Grade Serverless Fintech Vault',
+    repo: 'enterprise-grade-serverless-fintech-vault',
+    summary: 'Zero-trust serverless financial storage architecture utilizing KMS envelope encryption, strict IAM/STS least-privilege boundaries, and immutable audit trails.',
+    tags: ['AWS Lambda', 'KMS', 'IAM / STS', 'DynamoDB', 'API Gateway'],
+  },
+  {
+    title: 'Automated Cloud Compliance Monitor',
+    repo: 'automated-compliance-engine',
+    summary: 'Event-driven compliance engine built with Python (boto3) and Terraform to continuously detect and remediate S3 public exposure, unencrypted volumes, and IAM drift.',
+    tags: ['Python (boto3)', 'Terraform', 'EventBridge', 'AWS Config'],
+  },
+  {
+    title: 'DevSecOps CI/CD Security Gate',
+    repo: 'enterprise-aws-vpc-terraform',
+    summary: 'Automated GitHub Actions pipeline enforcing static IaC security scanning (Checkov) and pre-commit secret detection (GitLeaks) prior to VPC infrastructure provisioning.',
+    tags: ['GitHub Actions', 'Checkov', 'GitLeaks', 'Terraform', 'VPC'],
+  },
+  {
+    title: 'Smart Campus IoT Monitoring & Safety Platform',
+    repo: 'Archie-M96',
+    summary: 'End-to-end encrypted telemetry pipeline ingesting environmental and campus safety sensor feeds via MQTT over TLS into AWS IoT Core with real-time alerting.',
+    tags: ['AWS IoT Core', 'MQTT / TLS', 'Cognito', 'CloudWatch', 'React'],
+  },
+];
+
+const statusBadge = (status: string) => {
+  if (status === 'Completed') return 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30';
+  if (status === 'Hardening In Progress') return 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/30';
+  return 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30';
+};
+---
+
+<BaseLayout title="Archie Magoro | Cloud & Cybersecurity Engineer">
+  <!-- HERO -->
+  <section class="pb-14 border-b border-slate-200 dark:border-slate-800/80">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-['JetBrains_Mono',monospace] mb-6">
+      <span>WIL Cloud &amp; Security Engineering</span>
+      <span>&bull;</span>
+      <span>Pretoria, ZA</span>
+    </div>
+
+    <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+      Archie Magoro
+    </h1>
+    <p class="mt-2 text-lg sm:text-xl font-medium text-emerald-600 dark:text-emerald-400 font-['JetBrains_Mono',monospace]">
+      Cloud Infrastructure Hardening &bull; DevSecOps &bull; SOC Operations
+    </p>
+    <p class="mt-5 max-w-3xl text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+      Information Technology graduate candidate (DipIT, NQF Level 6 — <strong>71.6% weighted average, 13 distinctions</strong>) specializing in AWS cloud security, Infrastructure-as-Code, automated CI/CD security gates, and POPIA Condition 7 technical safeguards. Currently executing cloud &amp; application hardening across active software builds at <strong>Binary Bit Technology</strong> alongside SME security assessments.
+    </p>
+
+    <div class="mt-7 flex flex-wrap items-center gap-3 text-xs font-['JetBrains_Mono',monospace]">
+      <a
+        href="#engagements"
+        class="px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition-colors"
+      >
+        View Active Engagement Tracker
+      </a>
+      <a
+        href="https://github.com/Archie-M96"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-emerald-500 transition-colors"
+      >
+        GitHub (@Archie-M96)
+      </a>
+      <a
+        href="https://www.linkedin.com/in/archie-magoro-8a4260410"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-emerald-500 transition-colors"
+      >
+        LinkedIn
+      </a>
+      <a
+        href="mailto:acmagoro@protonmail.com"
+        class="px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:border-emerald-500 transition-colors"
+      >
+        acmagoro@protonmail.com
+      </a>
+    </div>
+  </section>
+
+  <!-- INDUSTRY & FREELANCE ENGAGEMENT TRACKER -->
+  <section id="engagements" class="py-14 border-b border-slate-200 dark:border-slate-800/80">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight">Industry &amp; Freelance Engagements</h2>
+        <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          Structured security baselines, cloud architecture hardening, and POPIA audits (anonymized under NDA).
+        </p>
+      </div>
+      <span class="text-xs font-['JetBrains_Mono',monospace] text-slate-500 dark:text-slate-400">
+        {engagements.length} Active Workstreams Tracked
+      </span>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      {engagements.map((item) => (
+        <a
+          href={`/engagements/${item.id}`}
+          class="group block p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] hover:border-emerald-500/60 transition-all"
+        >
+          <div class="flex items-center justify-between gap-2 text-xs font-['JetBrains_Mono',monospace] mb-3">
+            <span class="text-slate-500 dark:text-slate-400">{item.data.engagementType}</span>
+            <span class={`px-2.5 py-0.5 rounded-full border ${statusBadge(item.data.status)}`}>
+              {item.data.status}
+            </span>
+          </div>
+
+          <h3 class="text-lg font-semibold group-hover:text-emerald-500 transition-colors">
+            {item.data.title}
+          </h3>
+          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400 font-['JetBrains_Mono',monospace]">
+            Sector: {item.data.clientSector} &bull; Updated {item.data.dateUpdated}
+          </p>
+
+          <div class="mt-4 grid grid-cols-2 gap-2 pt-4 border-t border-slate-100 dark:border-slate-800/80">
+            {item.data.keyMetrics.slice(0, 2).map((metric) => (
+              <div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">{metric.label}</div>
+                <div class="text-xs font-semibold font-['JetBrains_Mono',monospace] text-slate-800 dark:text-slate-200">
+                  {metric.value}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            {item.data.stack.map((tech) => (
+              <span class="px-2 py-0.5 text-[11px] font-['JetBrains_Mono',monospace] rounded bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- FLAGSHIP CLOUD & SECURITY LABS -->
+  <section id="projects" class="py-14 border-b border-slate-200 dark:border-slate-800/80">
+    <h2 class="text-2xl font-bold tracking-tight">Flagship Cloud &amp; Security Architecture</h2>
+    <p class="mt-1 text-sm text-slate-600 dark:text-slate-400 mb-8">
+      Production-patterned AWS, Terraform, and offensive/defensive security builds available on GitHub.
+    </p>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      {flagshipProjects.map((project) => (
+        <div class="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827]">
+          <div class="flex items-start justify-between gap-3">
+            <h3 class="text-base font-semibold">{project.title}</h3>
+            <a
+              href={`https://github.com/Archie-M96/${project.repo}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="shrink-0 text-xs font-['JetBrains_Mono',monospace] text-emerald-600 dark:text-emerald-400 hover:underline"
+            >
+              Repo &rarr;
+            </a>
+          </div>
+          <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            {project.summary}
+          </p>
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            {project.tags.map((tag) => (
+              <span class="px-2 py-0.5 text-[11px] font-['JetBrains_Mono',monospace] rounded bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- CORE STACK & ACADEMIC CREDENTIALS -->
+  <section id="credentials" class="pt-14 grid gap-8 md:grid-cols-2">
+    <div class="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827]">
+      <h2 class="text-lg font-bold tracking-tight mb-4">Academic Foundation</h2>
+      <div class="space-y-3 text-sm">
+        <div>
+          <div class="font-semibold text-slate-900 dark:text-white">
+            Diploma in Information Technology (DipIT, NQF Level 6)
+          </div>
+          <div class="text-slate-600 dark:text-slate-400">
+            Belgium Campus iTVersity &bull; Specialization: Cloud Computing &amp; Cybersecurity
+          </div>
+          <div class="mt-1 inline-block px-2.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-['JetBrains_Mono',monospace]">
+            71.6% Cumulative Weighted Average &bull; 13 Distinctions &bull; 0 Failures
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827]">
+      <h2 class="text-lg font-bold tracking-tight mb-4">Core Technical Stack</h2>
+      <div class="space-y-2.5 text-xs font-['JetBrains_Mono',monospace] text-slate-700 dark:text-slate-300">
+        <div><strong class="text-emerald-500">Cloud &amp; IaC:</strong> AWS (VPC, IAM/STS, Lambda, S3, KMS, Cognito, IoT Core), Terraform</div>
+        <div><strong class="text-emerald-500">SecOps &amp; AppSec:</strong> Splunk SIEM, Burp Suite, Wireshark, Nmap, Checkov, GitLeaks</div>
+        <div><strong class="text-emerald-500">Edge &amp; Identity:</strong> Cloudflare DNS/WAF, Microsoft 365 / Entra ID, CSP/HSTS Hardening</div>
+        <div><strong class="text-emerald-500">Languages &amp; Governance:</strong> Python (boto3), Linux, Bash, GitHub Actions, POPIA Condition 7</div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
